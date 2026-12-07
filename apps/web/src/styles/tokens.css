@@ -1,0 +1,117 @@
+/* Hallmark · v2.0.0 · Namora web · redesign: full · genre editorial · theme: Coral craft / eucalyptus accent (custom) · shape: Stage hero · signature: phone-as-terminal + tabular money · critique: quiet till, not SaaS purple */
+/* waive 47b · coral accent → eucalyptus · AU shop floor / avoid terracotta cliché */
+/* waive 47b · CSS phone-as-terminal is the product signature figure (Hairline-inspired), not parody OS chrome */
+/* answered F15 · one container, one primary button, left-led sections below hero */
+
+:root {
+  /* Paper — warm stone, cooler than cream cliché */
+  --color-paper: #f3f1ec;
+  --color-paper-2: #eae6df;
+  --color-paper-3: #ddd7cd;
+  --color-cotton: #fbfaf7;
+  --color-desk: #e7e2d8;
+
+  --color-ink: #1c1915;
+  --color-ink-2: #3a342c;
+  --color-muted: #6b6358;
+  --color-rule: #d4cec3;
+  --color-rule-strong: #c4bdb0;
+
+  --color-accent: #0f6b5c;
+  --color-accent-ink: #f7faf9;
+  --color-accent-2: #0a4f44;
+  --color-focus: #0f6b5c;
+
+  --color-danger: #b42318;
+  --color-warning: #9a6700;
+  --color-positive: #16803c;
+
+  --color-board: #171511;
+  --color-board-type: #f3efe6;
+
+  /* Aliases used across existing components */
+  --bg: var(--color-paper);
+  --bg-elevated: var(--color-cotton);
+  --ink: var(--color-ink);
+  --ink-muted: var(--color-muted);
+  --accent: var(--color-accent);
+  --accent-ink: var(--color-accent-ink);
+  --danger: var(--color-danger);
+  --warning: var(--color-warning);
+  --border: var(--color-rule);
+  --focus: var(--color-focus);
+
+  --font-display: 'Newsreader', 'Georgia', serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-meta: 0.75rem;
+  --text-lead: 1.125rem;
+  --text-title: clamp(1.75rem, 3vw, 2.25rem);
+  --text-display: clamp(2.5rem, 6vw, 4rem);
+  --text-money: clamp(2.75rem, 7vw, 4.5rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --radius-input: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius: var(--radius-card);
+
+  --shadow-stock: 0 1px 2px color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --edge-stock:
+    inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--color-ink) 12%, transparent);
+
+  --measure: 40rem;
+  --container: 72rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+
+  --tap-min: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #12110f;
+    --color-paper-2: #1a1815;
+    --color-paper-3: #26231e;
+    --color-cotton: #1c1a17;
+    --color-desk: #161411;
+
+    --color-ink: #f1ebe1;
+    --color-ink-2: #d2c9bb;
+    --color-muted: #9a9184;
+    --color-rule: #2e2b26;
+    --color-rule-strong: #3d3932;
+
+    --color-accent: #3dba9e;
+    --color-accent-ink: #062820;
+    --color-accent-2: #2a9a80;
+    --color-focus: #3dba9e;
+
+    --color-danger: #f97066;
+    --color-warning: #fdb022;
+    --color-positive: #4cc38a;
+
+    --color-board: #0c0b09;
+    --color-board-type: #f1ebe1;
+
+    --shadow-stock: none;
+    --edge-stock: 0 0 0 1px color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+}

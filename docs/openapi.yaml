@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Namora Edge Functions
+  version: 0.1.0
+  description: >
+    Typed overview of Supabase Edge Function HTTP APIs. Auth is Supabase JWT Bearer
+    unless marked public. Amounts are integers in minor units.
+servers:
+  - url: https://YOUR-PROJECT.supabase.co/functions/v1
+paths:
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        '200':
+          description: OK
+  /merchant-onboard:
+    post:
+      summary: Create hosted onboarding link (owner)
+      responses:
+        '200':
+          description: Onboarding URL
+  /merchant-status:
+    post:
+      summary: Refresh provider account status
+      responses:
+        '200':
+          description: Status payload
+  /payment-link-create:
+    post:
+      summary: Create payment request / share URL
+      responses:
+        '200':
+          description: Token and URLs
+  /payment-link-cancel:
+    post:
+      summary: Cancel a payment request
+      responses:
+        '200':
+          description: Cancelled
+  /pay-session-create:
+    post:
+      summary: Public — create/reuse PaymentIntent for pay page
+      security: []
+      responses:
+        '200':
+          description: Client secret + connected account id
+  /pay-request-view:
+    get:
+      summary: Public — load pay request fields
+      security: []
+      responses:
+        '200':
+          description: Public fields
+  /terminal-connection-token:
+    post:
+      summary: Terminal connection token
+      responses:
+        '200':
+          description: Secret
+  /terminal-location:
+    post:
+      summary: Ensure Terminal location
+      responses:
+        '200':
+          description: Location id
+  /terminal-payment-intent:
+    post:
+      summary: Create card-present PaymentIntent
+      responses:
+        '200':
+          description: Client secret
+  /payment-refund:
+    post:
+      summary: Refund (idempotent)
+      responses:
+        '200':
+          description: Refund result
+  /payouts-list:
+    get:
+      summary: Read-only payouts + balance
+      responses:
+        '200':
+          description: Payouts
+  /receipt-send:
+    post:
+      summary: Send receipt
+      responses:
+        '200':
+          description: Receipt URL
+  /receipt-public:
+    get:
+      summary: Public receipt
+      security: []
+      responses:
+        '200':
+          description: Receipt data
+  /webhook-stripe:
+    post:
+      summary: Stripe webhook (signature required)
+      security: []
+      responses:
+        '200':
+          description: Received
+  /admin-merchants:
+    get:
+      summary: List merchants (platform admin)
+      responses:
+        '200':
+          description: Merchants
+  /admin-merchant-action:
+    post:
+      summary: Suspend/limits/fees (no fund movement)
+      responses:
+        '200':
+          description: OK
+  /admin-webhook-replay:
+    post:
+      summary: Replay stored webhook event
+      responses:
+        '200':
+          description: OK
+  /cron-reconcile:
+    post:
+      summary: Expire requests / reconcile
+      responses:
+        '200':
+          description: OK
