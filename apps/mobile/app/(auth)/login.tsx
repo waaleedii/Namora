@@ -32,7 +32,13 @@ export default function LoginScreen() {
     <Screen>
       <Title>{m.appName}</Title>
       <Muted>{m.signIn}</Muted>
-      <Field label={m.email} autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
+      <Field
+        label={m.email}
+        autoCapitalize="none"
+        keyboardType="email-address"
+        value={email}
+        onChangeText={setEmail}
+      />
       <Field label={m.password} secureTextEntry value={password} onChangeText={setPassword} />
       <Button label={m.signIn} onPress={onSubmit} />
       <Link href="/(auth)/signup">{m.createAccount}</Link>

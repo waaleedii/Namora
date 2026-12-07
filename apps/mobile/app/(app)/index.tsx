@@ -10,11 +10,7 @@ export default function HomeScreen() {
       <Muted>{m.partnerFooter}</Muted>
       <Button label={m.requestPayment} onPress={() => router.push('/(app)/request')} />
       <Button label={m.tapToPay} onPress={() => router.push('/(app)/tap')} />
-      <Button
-        label={m.onboarding}
-        secondary
-        onPress={() => router.push('/(app)/onboarding')}
-      />
+      <Button label={m.onboarding} secondary onPress={() => router.push('/(app)/onboarding')} />
       <Muted>{m.tapToPayComing}</Muted>
     </Screen>
   );

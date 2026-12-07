@@ -12,11 +12,13 @@ describe('Pakistan stubs', () => {
   it('throw NotImplementedError on every operation', async () => {
     const stubs = [SafepaySubMerchant, PayFastPk, JazzCashPk, RaastQr];
     for (const stub of stubs) {
-      await expect(stub.createMerchantAccount({
-        merchantId: 'm',
-        email: 'a@b.c',
-        country: 'PK',
-      })).rejects.toBeInstanceOf(NotImplementedError);
+      await expect(
+        stub.createMerchantAccount({
+          merchantId: 'm',
+          email: 'a@b.c',
+          country: 'PK',
+        }),
+      ).rejects.toBeInstanceOf(NotImplementedError);
       await expect(
         stub.createPaymentLink({
           providerAccountId: 'x',
@@ -29,9 +31,9 @@ describe('Pakistan stubs', () => {
           returnUrl: 'https://example.com',
         }),
       ).rejects.toBeInstanceOf(NotImplementedError);
-      await expect(
-        stub.listPayouts({ providerAccountId: 'x', limit: 10 }),
-      ).rejects.toMatchObject({ message: /needs merchant agreement/ });
+      await expect(stub.listPayouts({ providerAccountId: 'x', limit: 10 })).rejects.toMatchObject({
+        message: /needs merchant agreement/,
+      });
     }
   });
 

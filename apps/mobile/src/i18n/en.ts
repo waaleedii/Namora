@@ -42,8 +42,7 @@ export const en: Messages = {
   payouts: 'Payouts',
   settings: 'Settings',
   onboarding: 'Verify business',
-  payoutsNote:
-    'Balances are held by our payment partner and paid to your bank on their schedule.',
+  payoutsNote: 'Balances are held by our payment partner and paid to your bank on their schedule.',
   partnerFooter: 'Payments processed by our licensed payment partner.',
   tapToPay: 'Tap to Pay',
   tapToPayComing: 'Use a development build (not Expo Go) for Tap to Pay.',

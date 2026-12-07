@@ -167,10 +167,7 @@ export default function TapToPayScreen() {
       });
 
       if (!getSupabase() || created.clientSecret.startsWith('pi_demo_')) {
-        go(
-          'awaiting_tap',
-          'Demo mode — configure Supabase and a development build for live taps.',
-        );
+        go('awaiting_tap', 'Demo mode — configure Supabase and a development build for live taps.');
         go('processing');
         go('succeeded', `Demo payment ${created.providerPaymentId}`);
         return;

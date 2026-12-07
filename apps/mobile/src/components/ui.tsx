@@ -32,11 +32,7 @@ export function Field(props: TextInputProps & { label: string }) {
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput
-        placeholderTextColor={c.inkMuted}
-        style={[styles.input, style]}
-        {...rest}
-      />
+      <TextInput placeholderTextColor={c.inkMuted} style={[styles.input, style]} {...rest} />
     </View>
   );
 }

@@ -47,10 +47,7 @@ export function getSupabase(): SupabaseClient | null {
 }
 
 export function apiBase(): string {
-  return (
-    process.env.EXPO_PUBLIC_API_BASE_URL ??
-    'https://YOUR-PROJECT.supabase.co/functions/v1'
-  );
+  return process.env.EXPO_PUBLIC_API_BASE_URL ?? 'https://YOUR-PROJECT.supabase.co/functions/v1';
 }
 
 export async function callFunction<T>(

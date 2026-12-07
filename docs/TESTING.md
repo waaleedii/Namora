@@ -18,8 +18,13 @@ pnpm run check-env -- --surface=root   # needs filled .env
 | Provider   | Vitest + mocks   | Stripe integration only with `sk_test_` + `RUN_STRIPE_INTEGRATION=1` |
 | RLS        | pgTAP / SQL      | tenant isolation                                                     |
 | Webhooks   | Stripe CLI       | signature, idempotency, out-of-order                                 |
-| E2E web    | Playwright       | test cards 4242… / 4000…0002 / 3DS                                   |
+| E2E web    | Playwright       | Demo smoke in CI; live cards need Stripe + Supabase                  |
 | Tap to Pay | Simulated reader | real devices = human checklist                                       |
+
+```bash
+pnpm --filter @namora/web exec playwright install chromium
+pnpm --filter @namora/web test:e2e
+```
 
 ## Mobile (Expo development builds)
 

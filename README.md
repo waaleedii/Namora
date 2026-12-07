@@ -38,7 +38,17 @@ See `BUILD_PROMPT` / plan: `apps/web`, `apps/mobile`, `packages/{config,core,pay
 - `docs/SECURITY.md`, `docs/RUNBOOK.md`, `docs/TESTING.md`
 - `docs/APPLE_TAP_TO_PAY.md` — manual Apple entitlement steps
 - `docs/PAKISTAN_ADAPTERS.md` — stubs only
+- `docs/ACCEPTANCE.md` — §19 checklist results
+- `docs/openapi.yaml` — Edge Function HTTP overview
+- `docs/SCHEMA.md` — ER diagram
 - `NEEDS_HUMAN.md` — paid / live / store actions
+
+## Web e2e smoke
+
+```bash
+pnpm --filter @namora/web exec playwright install chromium
+pnpm --filter @namora/web test:e2e
+```
 
 ## Hard rules
 

@@ -39,4 +39,29 @@ Documented script (Phase 5): `scripts/stripe-listen.sh` forwards to local `webho
 
 ## Store listing drafts
 
-Privacy / terms / refunds / support pages are templates needing legal review. Data Safety form draft: TODO in Phase 10.
+Privacy / terms / refunds / support pages are templates needing legal review (`/privacy`, `/terms`, `/refunds`, `/support`).
+
+### Google Play Data Safety form (draft)
+
+Use placeholder app name only — no third-party payment marks in store text.
+
+| Data type            | Collected?                                  | Shared?                             | Purpose                    | Notes                   |
+| -------------------- | ------------------------------------------- | ----------------------------------- | -------------------------- | ----------------------- |
+| Email                | Yes (account)                               | With payment partner for onboarding | Account                    | Merchant staff accounts |
+| Name / business name | Yes                                         | With payment partner                | Account / fraud prevention |                         |
+| Phone (optional)     | If merchant enters customer phone on a link | No (unless merchant shares)         | App functionality          | Minimise                |
+| Approximate location | Yes on mobile during Tap to Pay             | With payment partner SDK            | Payments                   | Required by Terminal    |
+| Device / diagnostics | Optional crash logs if Sentry approved      | Vendor                              | Analytics / stability      | Off by default          |
+| Financial info       | No PAN/CVC on our servers                   | N/A — partner Elements/Terminal     | Payments                   | SAQ-A                   |
+| Photos / files       | Optional logo upload                        | Stored in Supabase Storage          | App functionality          | Merchant-controlled     |
+
+Encryption in transit: yes (HTTPS). Deletion request: soft-delete flow in settings (retention for tax/disputes **TODO(UNKNOWN)** — operator sets policy).
+
+## Playwright smoke
+
+```bash
+pnpm --filter @namora/web exec playwright install chromium
+pnpm --filter @namora/web test:e2e
+```
+
+Live card / webhook e2e remains human-gated (Stripe test keys + local Supabase).

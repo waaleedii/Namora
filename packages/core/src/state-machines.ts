@@ -71,7 +71,15 @@ const tapTransitions: Record<TapToPayState, readonly TapToPayState[]> = {
     'requires_pin',
     'declined',
   ],
-  reading_card: ['processing', 'requires_pin', 'pin_entry', 'declined', 'canceled', 'error', 'offline'],
+  reading_card: [
+    'processing',
+    'requires_pin',
+    'pin_entry',
+    'declined',
+    'canceled',
+    'error',
+    'offline',
+  ],
   processing: [
     'succeeded',
     'declined',

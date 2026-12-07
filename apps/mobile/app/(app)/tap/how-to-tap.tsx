@@ -11,17 +11,14 @@ export default function HowToTapScreen() {
     <Screen>
       <Title>How to take a tap</Title>
       <Muted>
-        Ask the customer to hold their contactless card or phone near the top of
-        your phone. Keep phones still until you see a success or decline message.
+        Ask the customer to hold their contactless card or phone near the top of your phone. Keep
+        phones still until you see a success or decline message.
       </Muted>
       <Muted>
-        Wallets (Apple Pay, Google Pay, Samsung Pay) usually don’t need a PIN.
-        Some cards may ask the customer to enter a PIN on this phone.
+        Wallets (Apple Pay, Google Pay, Samsung Pay) usually don’t need a PIN. Some cards may ask
+        the customer to enter a PIN on this phone.
       </Muted>
-      <Muted>
-        If a tap fails, try another card or send a payment link from Request
-        payment.
-      </Muted>
+      <Muted>If a tap fails, try another card or send a payment link from Request payment.</Muted>
       <Button label="Got it — continue" onPress={() => router.back()} />
     </Screen>
   );

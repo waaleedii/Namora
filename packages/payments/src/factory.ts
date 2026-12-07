@@ -2,12 +2,7 @@ import type { PaymentProvider, ProviderId } from './types.js';
 import { FakeProvider } from './fake-provider.js';
 import { createStripeClient } from './stripe-connect-au/client.js';
 import { StripeConnectAU, type ChargeModel } from './stripe-connect-au/adapter.js';
-import {
-  JazzCashPk,
-  PayFastPk,
-  RaastQr,
-  SafepaySubMerchant,
-} from './pakistan-stubs/index.js';
+import { JazzCashPk, PayFastPk, RaastQr, SafepaySubMerchant } from './pakistan-stubs/index.js';
 
 export type ProviderFactoryOptions = {
   /** When true, always return FakeProvider (tests / Storybook). */
@@ -46,8 +41,7 @@ export function createPaymentProvider(
   id: ProviderId,
   opts: ProviderFactoryOptions = {},
 ): PaymentProvider {
-  const enabled =
-    opts.enabledProviders ?? parseEnabledProviders(process.env.ENABLED_PROVIDERS);
+  const enabled = opts.enabledProviders ?? parseEnabledProviders(process.env.ENABLED_PROVIDERS);
   if (!enabled.includes(id)) {
     throw new Error(`Provider ${id} is disabled by ENABLED_PROVIDERS`);
   }

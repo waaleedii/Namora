@@ -55,8 +55,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       '@stripe/stripe-terminal-react-native',
       {
         bluetoothBackgroundMode: true,
-        locationWhenInUsePermission:
-          'Location access is required to accept payments.',
+        locationWhenInUsePermission: 'Location access is required to accept payments.',
         bluetoothPeripheralPermission:
           'Bluetooth access is required to connect to supported bluetooth card readers.',
         bluetoothAlwaysUsagePermission:
@@ -76,8 +75,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       projectId: process.env.EAS_PROJECT_ID ?? 'replace-me',
     },
     tapToPayIosEnabled: process.env.TAP_TO_PAY_IOS_ENABLED === 'true',
-    terminalSimulated:
-      process.env.EXPO_PUBLIC_TERMINAL_SIMULATED !== 'false',
+    terminalSimulated: process.env.EXPO_PUBLIC_TERMINAL_SIMULATED !== 'false',
     router: {},
   },
 });

@@ -17,7 +17,8 @@ export function checkSoftEligibility(opts: {
     return {
       ok: false,
       state: 'offline',
-      reason: 'Tap payments need an internet connection. Send a payment link instead, or try again when you are online.',
+      reason:
+        'Tap payments need an internet connection. Send a payment link instead, or try again when you are online.',
     };
   }
 

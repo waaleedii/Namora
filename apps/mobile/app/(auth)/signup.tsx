@@ -35,7 +35,13 @@ export default function SignupScreen() {
       <Title>{m.createAccount}</Title>
       <Muted>{m.appName}</Muted>
       <Field label={m.businessName} value={businessName} onChangeText={setBusinessName} />
-      <Field label={m.email} autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
+      <Field
+        label={m.email}
+        autoCapitalize="none"
+        keyboardType="email-address"
+        value={email}
+        onChangeText={setEmail}
+      />
       <Field label={m.password} secureTextEntry value={password} onChangeText={setPassword} />
       <Button label={m.createAccount} onPress={onSubmit} />
       <Link href="/(auth)/login">{m.signIn}</Link>

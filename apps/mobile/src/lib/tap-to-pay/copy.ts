@@ -52,10 +52,8 @@ export function tapStateTitle(state: TapToPayState): string {
 
 export function tapStateBody(state: TapToPayState, detail?: string): string {
   const base: Record<TapToPayState, string> = {
-    unsupported_device:
-      'Send a payment link instead, or use a supported phone with NFC.',
-    permissions_needed:
-      'Location must be on while taking tap payments. We never sell this data.',
+    unsupported_device: 'Send a payment link instead, or use a supported phone with NFC.',
+    permissions_needed: 'Location must be on while taking tap payments. We never sell this data.',
     onboarding_incomplete:
       'Verify your business before taking taps. Open Verify business from Home.',
     idle: 'Connect the reader, then take a contactless payment.',
@@ -75,8 +73,7 @@ export function tapStateBody(state: TapToPayState, detail?: string): string {
     retry_other_method: 'Suggest another card or create a payment link.',
     canceled: 'No charge was made.',
     error: 'Check the connection and try again, or send a payment link.',
-    update_required:
-      'This phone needs an OS or security update before tap payments can continue.',
+    update_required: 'This phone needs an OS or security update before tap payments can continue.',
     offline: 'Tap payments need internet. Send a payment link while offline.',
   };
   return detail ? `${base[state]}\n\n${detail}` : base[state];

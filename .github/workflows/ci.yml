@@ -51,3 +51,12 @@ jobs:
         run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @namora/web exec playwright install --with-deps chromium
+
+      - name: Playwright smoke (demo mode)
+        run: pnpm --filter @namora/web test:e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          CI: 'true'

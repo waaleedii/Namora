@@ -34,6 +34,9 @@ supabase/.temp/
 coverage/
 playwright-report/
 test-results/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
 
 # OS / IDE
 .DS_Store

@@ -6,12 +6,12 @@ Default `ENABLED_PROVIDERS=stripe_connect_au`. Pakistan ids stay disabled until 
 
 ## Stub providers (`packages/payments/src/pakistan-stubs/`)
 
-| Id | Class | Capabilities (declared) | Notes |
-| -- | ----- | ----------------------- | ----- |
-| `safepay_pk` | `SafepaySubMerchant` | links, checkout, wallets, refunds, payouts read-only | Aggregator-merchants API; **do not call payout endpoints** |
-| `payfast_pk` | `PayFastPk` | links, checkout, wallets, refunds | PayLink / RaastPay; MDR TODO(UNKNOWN) |
-| `jazzcash_pk` | `JazzCashPk` | links + Android Tap on Phone capability flag | Marketplace/split TODO(UNKNOWN) |
-| `raast_pk` | `RaastQr` | payment links / QR only | Needs licensed Raast MSP |
+| Id            | Class                | Capabilities (declared)                              | Notes                                                      |
+| ------------- | -------------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
+| `safepay_pk`  | `SafepaySubMerchant` | links, checkout, wallets, refunds, payouts read-only | Aggregator-merchants API; **do not call payout endpoints** |
+| `payfast_pk`  | `PayFastPk`          | links, checkout, wallets, refunds                    | PayLink / RaastPay; MDR TODO(UNKNOWN)                      |
+| `jazzcash_pk` | `JazzCashPk`         | links + Android Tap on Phone capability flag         | Marketplace/split TODO(UNKNOWN)                            |
+| `raast_pk`    | `RaastQr`            | payment links / QR only                              | Needs licensed Raast MSP                                   |
 
 UBL SoftPOS and Easypaisa are documented here only (not stubbed as providers). Easypaisa fees: **TODO(UNKNOWN)**.
 

@@ -11,6 +11,8 @@ export default tseslint.config(
       '**/.next/**',
       'apps/mobile/ios/**',
       'apps/mobile/android/**',
+      'apps/web/e2e/**',
+      'apps/web/playwright.config.ts',
       'supabase/functions/_shared/vendor/**',
       'supabase/functions/**',
     ],
