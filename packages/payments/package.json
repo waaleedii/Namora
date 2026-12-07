@@ -18,7 +18,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@namora/core": "workspace:*"
+    "@namora/core": "workspace:*",
+    "stripe": "23.2.0"
   },
   "devDependencies": {
     "typescript": "^5.7.2",

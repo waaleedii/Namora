@@ -30,6 +30,14 @@ Destination charges remain behind `CHARGE_MODEL=destination` and stay off until 
 
 `apps/web`, `apps/mobile`, `packages/core`, `packages/payments`, and `packages/db` are scaffolded so Turborepo lint/typecheck/test/build pass. Full implementations follow phases 2–8.
 
+## 2026-12-07 — StripeConnectAU account + charge model
+
+- **Accounts:** try Accounts v1 `controller` properties first (hosted onboarding / full dashboard / Stripe requirement collection — closest to legacy Standard merchant-of-record). Fall back to `type: 'standard'` if controller creation fails on the platform account.
+- **Charges:** default `CHARGE_MODEL=direct` with `stripeAccount` + `application_fee_amount`. Destination charges only when explicitly enabled.
+- **Fees display:** provider fee rates are config/docs values, never hard-coded into UI copy as facts to merchants.
+- **No** `transfers.create` / `payouts.create` in the adapter.
+- **Terminal PaymentIntents:** Stripe API `2026-11-18.endive` / stripe-node 23.2.0 use `allowed_payment_method_types: ['card_present']` instead of legacy `payment_method_types` (prompt mentioned the latter; docs/SDK win).
+
 ## 2026-12-07 — Hand-maintained DB types until Supabase is linked
 
 `packages/db/src/types.ts` mirrors `supabase/migrations`. After a human creates/links a Supabase project, regenerate with `supabase gen types typescript` and replace the hand file. RLS SQL tests need `supabase start` (Docker) — flagged in `NEEDS_HUMAN.md`.
