@@ -1,0 +1,31 @@
+# Decisions
+
+Record of assumptions and deviations from `BUILD_PROMPT.md`. Prefer current official Stripe / Expo docs when they disagree with the prompt.
+
+## 2026-12-07 — Replace WhatsApp flight bot with payments platform
+
+The GitHub repo previously held a WhatsApp + Duffel flight booking bot. Per the Namora build prompt, that product is replaced by the software-only tap-to-pay / pay-by-link platform. Old `src/`, `test/`, and bot scripts are removed on this branch.
+
+## 2026-12-07 — App name remains placeholder `Namora`
+
+`APP_NAME`, `APP_SLUG`, `APP_BUNDLE_ID`, `APP_DOMAIN` live in `packages/config` and `.env.example` so a human can rebrand in one place.
+
+## 2026-12-07 — Mobile stack locked to Expo React Native (dev builds)
+
+Confirmed: merchant mobile app is **React Native via Expo with development builds** (`expo prebuild`, EAS Build). Not Expo Go. Not a non-RN stack. Terminal / Tap to Pay requires custom native modules (`@stripe/stripe-terminal-react-native`).
+
+## 2026-12-07 — Stripe API version pin
+
+Pinned `STRIPE_API_VERSION=2026-11-18.endive` to match current `stripe` Node SDK (v23.2.0) default at build time. Prompt said “pin-to-current-version”; official docs win.
+
+## 2026-12-07 — Charge model default `direct`
+
+Destination charges remain behind `CHARGE_MODEL=destination` and stay off until legal advice (see `LEGAL_MODEL.md`).
+
+## 2026-12-07 — Edge Function vendor sync
+
+`pnpm run sync:functions` will copy/bundle `@namora/core` and `@namora/payments` into `supabase/functions/_shared/vendor` because Deno Edge Functions cannot import pnpm workspace packages directly. Phase 1 writes a stamp; Phase 5 completes the bundle + CI drift check.
+
+## 2026-12-07 — Phase 1 package stubs
+
+`apps/web`, `apps/mobile`, `packages/core`, `packages/payments`, and `packages/db` are scaffolded so Turborepo lint/typecheck/test/build pass. Full implementations follow phases 2–8.
