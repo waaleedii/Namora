@@ -34,32 +34,32 @@ export default async function ReceiptPage({
   const receipt = await loadReceipt(receiptToken);
   if (!receipt) {
     return (
-      <main className="stack">
+      <main className="shell pay stack">
         <h1>Receipt not found</h1>
       </main>
     );
   }
+  const amount =
+    receipt.currency === 'AUD'
+      ? `A$${(receipt.amountMinor / 100).toFixed(2)}`
+      : `${(receipt.amountMinor / 100).toFixed(2)} ${receipt.currency}`;
   return (
-    <main className="stack" style={{ maxWidth: 520, paddingTop: 48 }}>
-      <p className="brand" style={{ fontSize: '1.75rem' }}>
-        {APP_NAME}
-      </p>
+    <main className="shell pay stack">
+      <p className="wordmark">{APP_NAME}</p>
       <h1>Receipt</h1>
       <div className="panel stack">
-        <p>
-          <strong>{receipt.businessName}</strong>
+        <p className="merchant">{receipt.businessName}</p>
+        {receipt.abn ? <p className="muted">ABN {receipt.abn}</p> : null}
+        <p className="money" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)' }}>
+          {amount}
         </p>
-        {receipt.abn && <p className="muted">ABN {receipt.abn}</p>}
-        <p style={{ fontSize: '1.5rem' }}>
-          {(receipt.amountMinor / 100).toFixed(2)} {receipt.currency}
-        </p>
-        <p className="muted">Status: {receipt.status}</p>
-        {receipt.receiptNumber && <p className="muted">#{receipt.receiptNumber}</p>}
-        {receipt.cardLast4 && (
-          <p className="muted">
+        <p className="meta">Status: {receipt.status}</p>
+        {receipt.receiptNumber ? <p className="meta">#{receipt.receiptNumber}</p> : null}
+        {receipt.cardLast4 ? (
+          <p className="meta">
             {receipt.cardBrand} ···· {receipt.cardLast4}
           </p>
-        )}
+        ) : null}
       </div>
       <p className="footer-note">{receipt.footer}</p>
     </main>

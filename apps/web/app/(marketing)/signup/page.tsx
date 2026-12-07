@@ -5,10 +5,16 @@ export const metadata = { title: 'Create account' };
 
 export default function SignupPage() {
   return (
-    <section className="stack" style={{ maxWidth: 480 }}>
-      <h1>Create your {APP_NAME} account</h1>
-      <p className="muted">You’ll verify your business with our payment partner next.</p>
-      <AuthForm mode="signup" />
-    </section>
+    <main className="shell narrow stack-lg">
+      <div className="stack">
+        <h1>Create account</h1>
+        <p className="muted">
+          Register {APP_NAME}, then verify your business with our payment partner.
+        </p>
+      </div>
+      <div className="panel">
+        <AuthForm mode="signup" />
+      </div>
+    </main>
   );
 }

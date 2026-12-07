@@ -48,7 +48,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
   }
 
   return (
-    <form className="form panel" onSubmit={onSubmit}>
+    <form className="form" onSubmit={onSubmit}>
       {mode === 'signup' && (
         <label>
           Business name

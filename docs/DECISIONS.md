@@ -57,3 +57,7 @@ Supabase Edge Functions import `stripe` via `esm.sh` (Deno). Workspace `packages
 ## 2026-12-07 — Hand-maintained DB types until Supabase is linked
 
 `packages/db/src/types.ts` mirrors `supabase/migrations`. After a human creates/links a Supabase project, regenerate with `supabase gen types typescript` and replace the hand file. RLS SQL tests need `supabase start` (Docker) — flagged in `NEEDS_HUMAN.md`.
+
+## 2026-12-07 — Web anti-slop redesign (Hallmark + Unslop)
+
+User named Hallmark → full redesign of marketing / auth / pay / shared tokens kept wiring. Direction locked in root `design.md` and `internal/design-brief.md`: shop-floor calm, warm stone paper, **eucalyptus** accent (not purple; Coral deal’s coral accent waived to avoid terracotta cliché), Instrument Sans + Newsreader + JetBrains Mono tabular money. Signature: phone-as-terminal hero + huge pay amounts. Dashboard gets quiet sidebar chrome. Kits used: Hallmark Floor + Coral craft, Unslop passes, Hairline-inspired phone figure in CSS (no package dep). Astryx not required for this pass. **21st.dev skipped** — no API key stored in repo; optional Cursor secret `API_KEY_21ST` only if already configured.

@@ -28,13 +28,19 @@ async function loadPublicRequest(token: string) {
   return res.json();
 }
 
+function formatAud(amountMinor: number, currency: string) {
+  const major = (amountMinor / 100).toFixed(2);
+  return currency === 'AUD' ? `A$${major}` : `${major} ${currency}`;
+}
+
 export default async function PayPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const request = await loadPublicRequest(token);
 
   if (!request) {
     return (
-      <main className="stack" style={{ maxWidth: 560 }}>
+      <main className="shell pay stack">
+        <p className="wordmark">{APP_NAME}</p>
         <h1>Payment not found</h1>
         <p className="muted">This link is invalid or no longer available.</p>
       </main>
@@ -48,23 +54,23 @@ export default async function PayPage({ params }: { params: Promise<{ token: str
   const paid = request.status === 'paid';
 
   return (
-    <main className="stack" style={{ maxWidth: 560, paddingTop: 48 }}>
-      <p className="brand" style={{ fontSize: '2rem' }}>
-        {APP_NAME}
-      </p>
-      <h1 style={{ margin: 0 }}>{request.business_name}</h1>
-      <p style={{ fontSize: '1.75rem', margin: 0 }}>
-        {(request.amount_minor / 100).toFixed(2)} {request.currency}
-      </p>
-      {request.description && <p className="muted">{request.description}</p>}
+    <main className="shell pay">
+      <div className="pay-card">
+        <p className="wordmark">{APP_NAME}</p>
+        <p className="merchant">{request.business_name}</p>
+        <p className="money">{formatAud(request.amount_minor, request.currency)}</p>
+        {request.description ? <p className="muted">{request.description}</p> : null}
 
-      {paid && <p className="panel">This payment is already complete. Thank you.</p>}
-      {expired && !paid && (
-        <p className="panel">This payment link has expired or been cancelled.</p>
-      )}
-      {!paid && !expired && <PayPageClient token={token} demo={Boolean(request.demo)} />}
+        {paid && <p className="panel">This payment is already complete. Thank you.</p>}
+        {expired && !paid && (
+          <p className="panel">This payment link has expired or been cancelled.</p>
+        )}
+        {!paid && !expired && <PayPageClient token={token} demo={Boolean(request.demo)} />}
 
-      <p className="footer-note">Payments processed by our licensed payment partner.</p>
+        <p className="footer-note" style={{ marginTop: 0 }}>
+          Payments processed by our licensed payment partner.
+        </p>
+      </div>
     </main>
   );
 }

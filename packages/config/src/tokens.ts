@@ -1,31 +1,31 @@
 /**
- * Design tokens — high contrast, large tap targets, light + dark.
- * No third-party brand colours.
+ * Design tokens — aligned with root design.md / apps/web tokens.css.
+ * Warm stone + eucalyptus; light + dark; large tap targets.
  */
 export const colors = {
   light: {
-    bg: '#F7F4EF',
-    bgElevated: '#FFFFFF',
-    ink: '#1A1A1A',
-    inkMuted: '#5C5C5C',
-    accent: '#0B6E4F',
-    accentInk: '#FFFFFF',
+    bg: '#F3F1EC',
+    bgElevated: '#FBFAF7',
+    ink: '#1C1915',
+    inkMuted: '#6B6358',
+    accent: '#0F6B5C',
+    accentInk: '#F7FAF9',
     danger: '#B42318',
-    warning: '#B54708',
-    border: '#D9D2C5',
-    focus: '#0B6E4F',
+    warning: '#9A6700',
+    border: '#D4CEC3',
+    focus: '#0F6B5C',
   },
   dark: {
-    bg: '#121412',
-    bgElevated: '#1C1F1C',
-    ink: '#F3F0EA',
-    inkMuted: '#A8A29A',
-    accent: '#3DDC97',
-    accentInk: '#0A1F16',
+    bg: '#12110F',
+    bgElevated: '#1C1A17',
+    ink: '#F1EBE1',
+    inkMuted: '#9A9184',
+    accent: '#3DBA9E',
+    accentInk: '#062820',
     danger: '#F97066',
     warning: '#FDB022',
-    border: '#2E332E',
-    focus: '#3DDC97',
+    border: '#2E2B26',
+    focus: '#3DBA9E',
   },
 } as const;
 
@@ -40,17 +40,18 @@ export const space = {
 
 export const radius = {
   sm: 6,
-  md: 12,
-  lg: 20,
+  md: 8,
+  lg: 12,
 } as const;
 
 export const typography = {
-  fontSans: '"Source Sans 3", "Segoe UI", sans-serif',
-  fontDisplay: '"Fraunces", "Georgia", serif',
+  fontSans: '"Instrument Sans", "Segoe UI", sans-serif',
+  fontDisplay: '"Newsreader", "Georgia", serif',
+  fontMono: '"JetBrains Mono", ui-monospace, monospace',
   sizeBody: 16,
   sizeSmall: 14,
   sizeLarge: 20,
-  sizeHero: 36,
-  lineBody: 1.45,
+  sizeHero: 48,
+  lineBody: 1.5,
   tapMin: 48,
 } as const;

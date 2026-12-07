@@ -22,7 +22,7 @@ test.describe('Namora web smoke (demo mode)', () => {
   test('demo pay page loads without Supabase', async ({ page }) => {
     await page.goto('/pay/demo_smoke_token');
     await expect(page.getByText('Demo Merchant')).toBeVisible();
-    await expect(page.getByText(/25\.00/)).toBeVisible();
+    await expect(page.getByText(/A\$25\.00|25\.00/)).toBeVisible();
     await expect(
       page.getByText('Payments processed by our licensed payment partner.'),
     ).toBeVisible();
