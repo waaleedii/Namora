@@ -2,6 +2,12 @@ import type { PaymentProvider, ProviderId } from './types.js';
 import { FakeProvider } from './fake-provider.js';
 import { createStripeClient } from './stripe-connect-au/client.js';
 import { StripeConnectAU, type ChargeModel } from './stripe-connect-au/adapter.js';
+import {
+  JazzCashPk,
+  PayFastPk,
+  RaastQr,
+  SafepaySubMerchant,
+} from './pakistan-stubs/index.js';
 
 export type ProviderFactoryOptions = {
   /** When true, always return FakeProvider (tests / Storybook). */
@@ -17,15 +23,31 @@ export type ProviderFactoryOptions = {
 
 const registry = new Map<ProviderId, () => PaymentProvider>();
 
+const pakistanStubs: Record<Exclude<ProviderId, 'stripe_connect_au'>, PaymentProvider> = {
+  safepay_pk: SafepaySubMerchant,
+  payfast_pk: PayFastPk,
+  jazzcash_pk: JazzCashPk,
+  raast_pk: RaastQr,
+};
+
 export function registerProvider(id: ProviderId, factory: () => PaymentProvider): void {
   registry.set(id, factory);
+}
+
+function parseEnabledProviders(raw: string | undefined): ProviderId[] {
+  if (!raw?.trim()) return ['stripe_connect_au'];
+  return raw
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean) as ProviderId[];
 }
 
 export function createPaymentProvider(
   id: ProviderId,
   opts: ProviderFactoryOptions = {},
 ): PaymentProvider {
-  const enabled = opts.enabledProviders ?? ['stripe_connect_au'];
+  const enabled =
+    opts.enabledProviders ?? parseEnabledProviders(process.env.ENABLED_PROVIDERS);
   if (!enabled.includes(id)) {
     throw new Error(`Provider ${id} is disabled by ENABLED_PROVIDERS`);
   }
@@ -54,6 +76,9 @@ export function createPaymentProvider(
         opts.chargeModel ?? ((process.env.CHARGE_MODEL as ChargeModel | undefined) || 'direct'),
     });
   }
+
+  const stub = pakistanStubs[id];
+  if (stub) return stub;
 
   throw new Error(`Provider ${id} is not implemented`);
 }
