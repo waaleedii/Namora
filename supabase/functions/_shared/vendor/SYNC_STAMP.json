@@ -1,9 +1,12 @@
 {
-  "generatedAt": "2026-12-07T07:36:40.273Z",
+  "generatedAt": "2026-12-07T07:53:57.716Z",
   "packages": {
     "core": "0.1.0",
     "payments": "0.1.0",
     "config": "0.1.0"
   },
-  "note": "Phase 5 will copy compiled sources here. Do not edit by hand."
+  "files": [
+    "payment-status.ts"
+  ],
+  "note": "Edge Functions import from _shared/vendor. CI may fail if stamp is stale."
 }

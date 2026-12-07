@@ -38,6 +38,10 @@ Destination charges remain behind `CHARGE_MODEL=destination` and stay off until 
 - **No** `transfers.create` / `payouts.create` in the adapter.
 - **Terminal PaymentIntents:** Stripe API `2026-11-18.endive` / stripe-node 23.2.0 use `allowed_payment_method_types: ['card_present']` instead of legacy `payment_method_types` (prompt mentioned the latter; docs/SDK win).
 
+## 2026-12-07 — Edge Functions on Deno + esm.sh Stripe
+
+Supabase Edge Functions import `stripe` via `esm.sh` (Deno). Workspace `packages/payments` uses Node `stripe@23.2.0`. Keep behaviour aligned; pin API version via `STRIPE_API_VERSION`. Shared payment status transitions are mirrored under `supabase/functions/_shared/vendor/payment-status.ts`.
+
 ## 2026-12-07 — Hand-maintained DB types until Supabase is linked
 
 `packages/db/src/types.ts` mirrors `supabase/migrations`. After a human creates/links a Supabase project, regenerate with `supabase gen types typescript` and replace the hand file. RLS SQL tests need `supabase start` (Docker) — flagged in `NEEDS_HUMAN.md`.
