@@ -47,5 +47,7 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
-      - name: Build packages and web stub
+      - name: Build packages and web
         run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'

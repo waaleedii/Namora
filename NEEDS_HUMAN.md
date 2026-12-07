@@ -17,6 +17,7 @@ Running list of manual, paid, or approval steps. The agent must not do these.
 - [ ] **Legal review** — fintech lawyer on money flow, terms, privacy, GST on application fees. Not legal advice from this repo.
 - [ ] **Real-device Tap to Pay testing** — supported iPhone (after entitlement) and Android 13+ NFC device.
 - [ ] **Buy/point production domain** — only when approved; needed for Apple Pay domain verification on the public pay page.
+- [ ] **Replace Apple Pay domain association placeholder** at `apps/web/public/.well-known/apple-developer-merchantid-domain-association` with the real file from the payment partner Dashboard, then register the domain for the platform and each connected account.
 - [ ] **Live Stripe keys / Connect live activation** — never without explicit human approval (`ALLOW_LIVE_KEYS`).
 
 ## Notes

@@ -38,6 +38,10 @@ Destination charges remain behind `CHARGE_MODEL=destination` and stay off until 
 - **No** `transfers.create` / `payouts.create` in the adapter.
 - **Terminal PaymentIntents:** Stripe API `2026-11-18.endive` / stripe-node 23.2.0 use `allowed_payment_method_types: ['card_present']` instead of legacy `payment_method_types` (prompt mentioned the latter; docs/SDK win).
 
+## 2026-12-07 — Next.js 15 App Router web (Phase 6)
+
+Web app uses Next.js 15.1.3 + React 19. Pay page mounts Payment Element + Express Checkout Element with `loadStripe(pk, { stripeAccount })` for direct charges. CSP allows Stripe.js domains from current docs. Apple Pay association file is a placeholder until a human downloads the real file. Without Supabase env, pay/receipt pages show safe demo content.
+
 ## 2026-12-07 — Edge Functions on Deno + esm.sh Stripe
 
 Supabase Edge Functions import `stripe` via `esm.sh` (Deno). Workspace `packages/payments` uses Node `stripe@23.2.0`. Keep behaviour aligned; pin API version via `STRIPE_API_VERSION`. Shared payment status transitions are mirrored under `supabase/functions/_shared/vendor/payment-status.ts`.
