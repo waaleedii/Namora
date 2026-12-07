@@ -29,3 +29,7 @@ Destination charges remain behind `CHARGE_MODEL=destination` and stay off until 
 ## 2026-12-07 — Phase 1 package stubs
 
 `apps/web`, `apps/mobile`, `packages/core`, `packages/payments`, and `packages/db` are scaffolded so Turborepo lint/typecheck/test/build pass. Full implementations follow phases 2–8.
+
+## 2026-12-07 — Hand-maintained DB types until Supabase is linked
+
+`packages/db/src/types.ts` mirrors `supabase/migrations`. After a human creates/links a Supabase project, regenerate with `supabase gen types typescript` and replace the hand file. RLS SQL tests need `supabase start` (Docker) — flagged in `NEEDS_HUMAN.md`.

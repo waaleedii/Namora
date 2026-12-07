@@ -6,7 +6,8 @@ Running list of manual, paid, or approval steps. The agent must not do these.
 
 - [ ] **Pick final app name, domain, and bundle IDs** — placeholders are `Namora`, `app.example.com`, `com.example.namora` via `APP_NAME` / `@namora/config`.
 - [ ] **Create a free Stripe account in test mode** — enable Connect (Australia platform profile). Do **not** activate live mode or share live keys until explicitly approved. Provide `sk_test_…`, `pk_test_…`, and webhook signing secrets for local/CI.
-- [ ] **Create Supabase project (free tier)** — supply URL, anon key, service role (server only). Link CLI / run migrations when ready.
+- [ ] **Create Supabase project (free tier)** — supply URL, anon key, service role (server only). Link CLI / run migrations when ready. Until then, migrations live in `supabase/migrations/` and types in `packages/db` are hand-maintained; regenerate with `supabase gen types typescript` after link.
+- [ ] **Run local `supabase start`** (Docker) to execute pgTAP/RLS tests in `supabase/tests/` against a real Postgres.
 - [ ] **Create Vercel project (free tier)** — import repo, root `apps/web`, set env vars. Custom domain only after domain purchase/pointing is approved.
 - [ ] **Resend account + verified sending domain** — for receipt email; until then code logs receipts in test mode.
 - [ ] **Apple Developer Program (US$99/year)** — required for Tap to Pay on iPhone and App Store. See `docs/APPLE_TAP_TO_PAY.md`.
