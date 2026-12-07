@@ -1,0 +1,19 @@
+# Supabase local config skeleton — migrations and functions in later phases.
+project_id = "namora"
+
+[api]
+enabled = true
+port = 54321
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["namora://", "http://127.0.0.1:3000/**"]
