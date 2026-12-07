@@ -8,6 +8,18 @@ cp .env.example .env   # fill test-mode values when available
 pnpm lint && pnpm typecheck && pnpm test
 ```
 
+## Mobile (merchant app)
+
+```bash
+cd apps/mobile
+pnpm exec expo prebuild                 # generates ios/ + android/ (gitignored)
+eas build --profile development --platform android
+eas build --profile development --platform ios
+pnpm exec expo start --dev-client
+```
+
+Profiles in `apps/mobile/eas.json`: `development` (dev client, internal), `preview`, `production`. Do not use Expo Go for Terminal / Tap to Pay.
+
 ## Deploy (human-gated)
 
 - **Vercel:** import repo, root `apps/web`, set server env, preview deployments. Custom domain only after approval.

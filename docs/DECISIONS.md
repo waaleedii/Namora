@@ -14,6 +14,10 @@ The GitHub repo previously held a WhatsApp + Duffel flight booking bot. Per the 
 
 Confirmed: merchant mobile app is **React Native via Expo with development builds** (`expo prebuild`, EAS Build). Not Expo Go. Not a non-RN stack. Terminal / Tap to Pay requires custom native modules (`@stripe/stripe-terminal-react-native`).
 
+## 2026-12-07 — Expo SDK 58 + RN 0.88 for Terminal
+
+Prompt asked for RN ≥ 0.83 + New Architecture. Chose **Expo SDK 58** / **React Native 0.88** / **React 19.3** so Terminal SDK constraints are met. Expo 58 defaults to New Architecture (`newArchEnabled` removed from typed `ExpoConfig`). Bundle id stays `com.example.namora` until a human picks final IDs.
+
 ## 2026-12-07 — Stripe API version pin
 
 Pinned `STRIPE_API_VERSION=2026-11-18.endive` to match current `stripe` Node SDK (v23.2.0) default at build time. Prompt said “pin-to-current-version”; official docs win.
