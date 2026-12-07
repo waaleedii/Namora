@@ -1,6 +1,6 @@
 # Needs human
 
-Running list of manual, paid, or approval steps. The agent must not do these.
+Running list of manual, paid, or approval steps. The agent must not do these. Companion summary: `docs/HANDOFF.md`.
 
 ## Blockers for live / store / paid actions
 
@@ -13,14 +13,17 @@ Running list of manual, paid, or approval steps. The agent must not do these.
 - [ ] **Apple Developer Program (US$99/year)** — required for Tap to Pay on iPhone and App Store. See `docs/APPLE_TAP_TO_PAY.md`.
 - [ ] **Request Tap to Pay on iPhone development entitlement** from Apple (`com.apple.developer.proximity-reader.payment.acceptance`). Agent keeps iOS Tap to Pay behind `TAP_TO_PAY_IOS_ENABLED=false`.
 - [ ] **Later: Tap to Pay distribution entitlement** after internal testing.
-- [ ] **Google Play developer account (US$25 one-time)** — for Android distribution.
-- [ ] **Legal review** — fintech lawyer on money flow, terms, privacy, GST on application fees. Not legal advice from this repo.
-- [ ] **Real-device Tap to Pay testing** — supported iPhone (after entitlement) and Android 13+ NFC device.
+- [ ] **Google Play developer account (US$25 one-time)** — for Android distribution. Data Safety draft is in `docs/RUNBOOK.md`.
+- [ ] **Legal review** — fintech lawyer on money flow, terms, privacy, GST on application fees. Not legal advice from this repo. See `docs/LEGAL_MODEL.md`.
+- [ ] **Real-device Tap to Pay testing** — supported iPhone (after entitlement) and Android 13+ NFC device; physical test cards.
 - [ ] **Buy/point production domain** — only when approved; needed for Apple Pay domain verification on the public pay page.
 - [ ] **Replace Apple Pay domain association placeholder** at `apps/web/public/.well-known/apple-developer-merchantid-domain-association` with the real file from the payment partner Dashboard, then register the domain for the platform and each connected account.
 - [ ] **Live Stripe keys / Connect live activation** — never without explicit human approval (`ALLOW_LIVE_KEYS`).
+- [ ] **EAS Project ID** — set `EAS_PROJECT_ID` for cloud builds after creating an Expo/EAS project.
+- [ ] **Pakistan provider agreements** — before enabling any `*_pk` id in `ENABLED_PROVIDERS` (see `docs/PAKISTAN_ADAPTERS.md`).
 
 ## Notes
 
 - Stripe **test mode only** until a human says otherwise.
 - Expo mobile app uses **development builds** (not Expo Go) because `@stripe/stripe-terminal-react-native` needs custom native code.
+- Acceptance matrix with Pass / Partial / Blocked: `docs/ACCEPTANCE.md`.
