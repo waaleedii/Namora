@@ -1,8 +1,17 @@
-/**
- * Payments package — Phase 1 placeholder.
- * PaymentProvider interface, FakeProvider and StripeConnectAU land in Phases 3–4.
- */
-export const PAYMENTS_PACKAGE = '@namora/payments' as const;
+export type {
+  ProviderId,
+  Currency,
+  AccountStatus,
+  Payout,
+  BalanceSummary,
+  NormalizedEvent,
+  NormalizedEventType,
+  PaymentProvider,
+  ForbiddenProviderMethods,
+} from './types.js';
 
-export type ProviderId =
-  'stripe_connect_au' | 'safepay_pk' | 'payfast_pk' | 'jazzcash_pk' | 'raast_pk';
+export { FakeProvider } from './fake-provider.js';
+export { createPaymentProvider, registerProvider } from './factory.js';
+export { assertNoPlatformFundMovementMethods, listForbiddenMethods } from './guards.js';
+
+export const PAYMENTS_PACKAGE = '@namora/payments' as const;
