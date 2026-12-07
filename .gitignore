@@ -46,6 +46,9 @@ apps/web/blob-report/
 npm-debug.log*
 pnpm-debug.log*
 
+# Hallmark local lint/capture artifacts
+.hallmark/
+
 # Data / runtime
 data/
 *.sqlite
