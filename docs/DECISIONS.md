@@ -18,6 +18,10 @@ Confirmed: merchant mobile app is **React Native via Expo with development build
 
 Prompt asked for RN ≥ 0.83 + New Architecture. Chose **Expo SDK 58** / **React Native 0.88** / **React 19.3** so Terminal SDK constraints are met. Expo 58 defaults to New Architecture (`newArchEnabled` removed from typed `ExpoConfig`). Bundle id stays `com.example.namora` until a human picks final IDs.
 
+## 2026-12-07 — Stripe Terminal RN 6.0.0 + Expo plugin options
+
+Installed `@stripe/stripe-terminal-react-native@6.0.0` (peers: React ≥ 19.2, RN ≥ 0.83). Expo config plugin configured with `appDelegate: true` and `tapToPayCheck: true` plus permission strings from current Stripe docs (bare install without options throws `tapToPayCheck` TypeError). Connection uses `easyConnect({ discoveryMethod: 'tapToPay' })`. iOS real Tap to Pay stays behind `TAP_TO_PAY_IOS_ENABLED`; simulated reader is the default path.
+
 ## 2026-12-07 — Stripe API version pin
 
 Pinned `STRIPE_API_VERSION=2026-11-18.endive` to match current `stripe` Node SDK (v23.2.0) default at build time. Prompt said “pin-to-current-version”; official docs win.

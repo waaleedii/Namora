@@ -7,6 +7,7 @@ export default function AppTabs() {
     <Tabs screenOptions={{ headerShown: true }}>
       <Tabs.Screen name="index" options={{ title: m.home }} />
       <Tabs.Screen name="request/index" options={{ title: m.requestPayment }} />
+      <Tabs.Screen name="tap" options={{ title: m.tapToPay, href: null }} />
       <Tabs.Screen name="transactions/index" options={{ title: m.transactions }} />
       <Tabs.Screen name="payouts/index" options={{ title: m.payouts }} />
       <Tabs.Screen name="settings/index" options={{ title: m.settings }} />

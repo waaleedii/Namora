@@ -22,5 +22,6 @@ export const ur: Messages = {
   onboarding: 'کاروبار کی تصدیق',
   payoutsNote: 'بیلنس ہمارے ادائیگی پارٹنر کے پاس ہے اور ان کے شیڈول پر آپ کے بینک میں جاتا ہے۔',
   partnerFooter: 'ادائیگیاں ہمارے لائسنس یافتہ ادائیگی پارٹنر کے ذریعے ہوتی ہیں۔',
-  tapToPayComing: 'Tap to Pay جلد آ رہا ہے۔',
+  tapToPay: 'Tap to Pay',
+  tapToPayComing: 'Tap to Pay کے لیے development build استعمال کریں۔',
 };

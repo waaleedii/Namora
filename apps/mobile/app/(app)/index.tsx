@@ -9,6 +9,7 @@ export default function HomeScreen() {
       <Title>{m.appName}</Title>
       <Muted>{m.partnerFooter}</Muted>
       <Button label={m.requestPayment} onPress={() => router.push('/(app)/request')} />
+      <Button label={m.tapToPay} onPress={() => router.push('/(app)/tap')} />
       <Button
         label={m.onboarding}
         secondary

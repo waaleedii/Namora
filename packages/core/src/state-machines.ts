@@ -8,19 +8,30 @@ export type PaymentStatus =
   | 'partially_refunded'
   | 'disputed';
 
+/** Full Tap to Pay UI states from BUILD_PROMPT §6.4 */
 export type TapToPayState =
+  | 'unsupported_device'
+  | 'permissions_needed'
+  | 'onboarding_incomplete'
   | 'idle'
-  | 'checking_eligibility'
-  | 'ineligible'
-  | 'connecting'
-  | 'ready'
-  | 'collecting'
+  | 'initializing_sdk'
+  | 'discovering_reader'
+  | 'connecting_reader'
+  | 'reader_ready'
+  | 'awaiting_amount'
+  | 'creating_payment_intent'
+  | 'awaiting_tap'
+  | 'reading_card'
   | 'processing'
+  | 'requires_pin'
+  | 'pin_entry'
   | 'succeeded'
   | 'declined'
+  | 'retry_other_method'
   | 'canceled'
-  | 'offline'
-  | 'error';
+  | 'error'
+  | 'update_required'
+  | 'offline';
 
 const paymentTransitions: Record<PaymentStatus, readonly PaymentStatus[]> = {
   requires_payment: ['processing', 'canceled', 'failed'],
@@ -30,22 +41,55 @@ const paymentTransitions: Record<PaymentStatus, readonly PaymentStatus[]> = {
   canceled: [],
   refunded: [],
   partially_refunded: ['refunded', 'disputed'],
-  disputed: ['succeeded', 'refunded'], // dispute closed outcomes
+  disputed: ['succeeded', 'refunded'],
 };
 
 const tapTransitions: Record<TapToPayState, readonly TapToPayState[]> = {
-  idle: ['checking_eligibility', 'offline'],
-  checking_eligibility: ['ineligible', 'connecting', 'ready', 'error'],
-  ineligible: ['idle'],
-  connecting: ['ready', 'error', 'canceled'],
-  ready: ['collecting', 'offline', 'canceled', 'error'],
-  collecting: ['processing', 'canceled', 'declined', 'error', 'offline'],
-  processing: ['succeeded', 'declined', 'error', 'canceled'],
-  succeeded: ['idle'],
-  declined: ['ready', 'idle'],
-  canceled: ['idle', 'ready'],
-  offline: ['idle', 'checking_eligibility'],
-  error: ['idle', 'ready', 'checking_eligibility'],
+  unsupported_device: ['idle'],
+  permissions_needed: ['idle', 'initializing_sdk', 'offline', 'error'],
+  onboarding_incomplete: ['idle'],
+  idle: [
+    'permissions_needed',
+    'onboarding_incomplete',
+    'unsupported_device',
+    'initializing_sdk',
+    'offline',
+    'update_required',
+  ],
+  initializing_sdk: ['discovering_reader', 'error', 'offline', 'canceled'],
+  discovering_reader: ['connecting_reader', 'error', 'offline', 'canceled', 'unsupported_device'],
+  connecting_reader: ['reader_ready', 'error', 'canceled', 'offline'],
+  reader_ready: ['awaiting_amount', 'offline', 'canceled', 'error', 'update_required'],
+  awaiting_amount: ['creating_payment_intent', 'canceled', 'offline', 'error', 'reader_ready'],
+  creating_payment_intent: ['awaiting_tap', 'error', 'canceled', 'offline', 'retry_other_method'],
+  awaiting_tap: [
+    'reading_card',
+    'processing',
+    'canceled',
+    'error',
+    'offline',
+    'requires_pin',
+    'declined',
+  ],
+  reading_card: ['processing', 'requires_pin', 'pin_entry', 'declined', 'canceled', 'error', 'offline'],
+  processing: [
+    'succeeded',
+    'declined',
+    'error',
+    'canceled',
+    'requires_pin',
+    'pin_entry',
+    'retry_other_method',
+  ],
+  requires_pin: ['pin_entry', 'processing', 'declined', 'canceled', 'error'],
+  pin_entry: ['processing', 'succeeded', 'declined', 'canceled', 'error'],
+  succeeded: ['idle', 'awaiting_amount', 'reader_ready'],
+  declined: ['awaiting_tap', 'awaiting_amount', 'retry_other_method', 'reader_ready', 'idle'],
+  retry_other_method: ['awaiting_amount', 'idle', 'reader_ready'],
+  canceled: ['idle', 'reader_ready', 'awaiting_amount'],
+  error: ['idle', 'reader_ready', 'awaiting_amount', 'initializing_sdk'],
+  update_required: ['idle'],
+  offline: ['idle', 'permissions_needed'],
 };
 
 export function canTransitionPayment(from: PaymentStatus, to: PaymentStatus): boolean {
@@ -59,7 +103,6 @@ export function canTransitionPayment(from: PaymentStatus, to: PaymentStatus): bo
 export function applyPaymentStatus(current: PaymentStatus, incoming: PaymentStatus): PaymentStatus {
   if (current === incoming) return current;
   if (canTransitionPayment(current, incoming)) return incoming;
-  // Out-of-order: ignore regressive updates
   return current;
 }
 
@@ -72,4 +115,9 @@ export function transitionTap(from: TapToPayState, to: TapToPayState): TapToPayS
     throw new Error(`Invalid Tap to Pay transition: ${from} -> ${to}`);
   }
   return to;
+}
+
+/** Soft transition used by the UI: stay put if the edge is illegal. */
+export function tryTransitionTap(from: TapToPayState, to: TapToPayState): TapToPayState {
+  return canTransitionTap(from, to) ? to : from;
 }

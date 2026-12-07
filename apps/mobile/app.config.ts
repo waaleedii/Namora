@@ -3,6 +3,9 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 /**
  * Development builds only (not Expo Go) — Terminal / Tap to Pay needs custom native code.
  * Values stay aligned with @namora/config.
+ *
+ * Stripe Terminal Expo plugin options must be present (bare `npx expo install` without
+ * options throws TypeError on `tapToPayCheck` — see official docs).
  */
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
@@ -21,6 +24,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         'Namora needs your location while taking tap payments, as required by the payment partner.',
       NSLocationAlwaysAndWhenInUseUsageDescription:
         'Namora needs your location while taking tap payments, as required by the payment partner.',
+      NSBluetoothAlwaysUsageDescription:
+        'Namora uses Bluetooth only when connecting to supported card readers.',
+      NSBluetoothPeripheralUsageDescription:
+        'Namora uses Bluetooth only when connecting to supported card readers.',
+      NSLocalNetworkUsageDescription:
+        'Namora uses the local network only when connecting to supported card readers.',
     },
   },
   android: {
@@ -35,7 +44,29 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   plugins: [
     'expo-router',
     'expo-secure-store',
-    // Terminal SDK config plugin lands in Phase 8 with required options.
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission:
+          'Namora needs your location while taking tap payments, as required by the payment partner.',
+      },
+    ],
+    [
+      '@stripe/stripe-terminal-react-native',
+      {
+        bluetoothBackgroundMode: true,
+        locationWhenInUsePermission:
+          'Location access is required to accept payments.',
+        bluetoothPeripheralPermission:
+          'Bluetooth access is required to connect to supported bluetooth card readers.',
+        bluetoothAlwaysUsagePermission:
+          'This app uses Bluetooth to connect to supported card readers.',
+        localNetworkUsagePermission:
+          'This app uses the local WiFi network to connect to supported card readers.',
+        appDelegate: true,
+        tapToPayCheck: true,
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
@@ -45,6 +76,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       projectId: process.env.EAS_PROJECT_ID ?? 'replace-me',
     },
     tapToPayIosEnabled: process.env.TAP_TO_PAY_IOS_ENABLED === 'true',
+    terminalSimulated:
+      process.env.EXPO_PUBLIC_TERMINAL_SIMULATED !== 'false',
     router: {},
   },
 });

@@ -19,6 +19,7 @@ export type Messages = {
   onboarding: string;
   payoutsNote: string;
   partnerFooter: string;
+  tapToPay: string;
   tapToPayComing: string;
 };
 
@@ -44,5 +45,6 @@ export const en: Messages = {
   payoutsNote:
     'Balances are held by our payment partner and paid to your bank on their schedule.',
   partnerFooter: 'Payments processed by our licensed payment partner.',
-  tapToPayComing: 'Tap to Pay opens from here in a development build (Phase 8).',
+  tapToPay: 'Tap to Pay',
+  tapToPayComing: 'Use a development build (not Expo Go) for Tap to Pay.',
 };

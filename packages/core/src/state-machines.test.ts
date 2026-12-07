@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { applyPaymentStatus, canTransitionPayment, transitionTap } from './state-machines.js';
+import {
+  applyPaymentStatus,
+  canTransitionPayment,
+  canTransitionTap,
+  transitionTap,
+  tryTransitionTap,
+} from './state-machines.js';
 
 describe('payment state machine', () => {
   it('allows happy path', () => {
@@ -14,16 +20,32 @@ describe('payment state machine', () => {
 });
 
 describe('tap to pay state machine', () => {
-  it('moves idle -> checking -> ready -> collecting -> processing -> succeeded', () => {
-    let s = transitionTap('idle', 'checking_eligibility');
-    s = transitionTap(s, 'ready');
-    s = transitionTap(s, 'collecting');
+  it('moves idle through reader connect and successful tap', () => {
+    let s = transitionTap('idle', 'initializing_sdk');
+    s = transitionTap(s, 'discovering_reader');
+    s = transitionTap(s, 'connecting_reader');
+    s = transitionTap(s, 'reader_ready');
+    s = transitionTap(s, 'awaiting_amount');
+    s = transitionTap(s, 'creating_payment_intent');
+    s = transitionTap(s, 'awaiting_tap');
+    s = transitionTap(s, 'reading_card');
     s = transitionTap(s, 'processing');
     s = transitionTap(s, 'succeeded');
     expect(s).toBe('succeeded');
   });
 
+  it('supports decline then retry path', () => {
+    let s = transitionTap('awaiting_tap', 'declined');
+    s = transitionTap(s, 'retry_other_method');
+    expect(s).toBe('retry_other_method');
+    expect(canTransitionTap(s, 'awaiting_amount')).toBe(true);
+  });
+
   it('rejects illegal transitions', () => {
     expect(() => transitionTap('idle', 'succeeded')).toThrow(/Invalid/);
+  });
+
+  it('tryTransitionTap keeps state on illegal edges', () => {
+    expect(tryTransitionTap('idle', 'succeeded')).toBe('idle');
   });
 });
