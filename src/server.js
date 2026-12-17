@@ -1,5 +1,6 @@
 import express from 'express';
-import { pathToFileURL } from 'node:url';
+import fs from 'node:fs';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { config } from './config.js';
 import { createStore } from './store.js';
 import { createBot } from './bot/conversation.js';
@@ -45,6 +46,18 @@ export async function createApp(overrides = {}) {
 
   const app = express();
   app.disable('x-powered-by');
+
+  // ── Landing page ──
+  const landingFile = fileURLToPath(new URL('../public/index.html', import.meta.url));
+  const waChat = waLink ? `${waLink}?text=${encodeURIComponent('Hi')}` : null;
+  if (!waChat) log.warn('[landing] WHATSAPP_DISPLAY_NUMBER not set: "Chat on WhatsApp" links point to #how');
+  app.use('/media', express.static(fileURLToPath(new URL('../public/media', import.meta.url)), { maxAge: '7d' }));
+  app.get('/', (_req, res) => {
+    const html = fs.readFileSync(landingFile, 'utf8')
+      .replaceAll('{{WHATSAPP_URL}}', esc(waChat ?? '#how'))
+      .replaceAll('{{SUPPORT_LINE}}', esc(cfg.supportContact ? `Questions? ${cfg.supportContact}` : 'Flights booked in WhatsApp'));
+    res.set('Cache-Control', 'public, max-age=300').type('html').send(html);
+  });
 
   app.get('/health', (_req, res) => res.json({ ok: true, flights: flights.name, payments: payments.name }));
 

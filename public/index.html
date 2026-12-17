@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namora · Book flights in WhatsApp</title>
+<meta name="description" content="Search, book and pay for flights in one WhatsApp chat. Type your trip, pick a fare, pay by link and get your booking reference in the same chat.">
+<meta name="theme-color" content="#f3f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Crect x='22' y='14' width='20' height='36' rx='10' fill='%237fb6ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html, body { background: #f3f2ee; }
+:root {
+  --paper: #f3f2ee;
+  --ink: #141414;
+  --muted: #4f4e49;
+  --rule: #b5b3ac;
+  --sky: #7fb6ea;
+  --bubble: #ffffff;
+  --mine: #e4e2db;
+  --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --body: "Instrument Sans", system-ui, sans-serif;
+  --fs: min(17vh, 10.4vw);
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 400 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ink); color: var(--paper); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 99px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px;
+  background: var(--ink); color: var(--paper); border-radius: 999px; text-decoration: none;
+  font: 600 16px/1 var(--body); white-space: nowrap; transition: transform .2s ease, background-color .2s ease;
+}
+.btn:hover { background: #2b2b2b; transform: translateY(-1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* ── Hero ── */
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.paper { position: absolute; inset: 0; opacity: 0; }
+.paper svg { width: 100%; height: 100%; display: block; }
+.nav {
+  position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding: 22px clamp(20px, 4vw, 56px); font-size: 14px; font-weight: 500; z-index: 2;
+}
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; padding: 6px 0; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mark { font: 800 18px/1 var(--display); letter-spacing: -0.03em; }
+
+.word {
+  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: .03em; margin: 0;
+  font: 800 var(--fs)/0.8 var(--display); letter-spacing: -0.05em; white-space: nowrap;
+}
+.word .half { display: block; }
+.pill {
+  position: relative; display: block; width: 3.1em; height: 1.55em; border-radius: 999px; overflow: hidden;
+  background: var(--sky) url(/media/sky.jpg) center / cover; flex: none;
+}
+.pill video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.pill .line { position: absolute; inset: 0; background: #b9b9b9; }
+
+.hero-foot {
+  position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; gap: 28px;
+  padding: 0 clamp(20px, 4vw, 56px) clamp(24px, 5vh, 48px); z-index: 2;
+}
+.lede { max-width: 27rem; margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); }
+.lede::first-letter { float: left; font: 800 3.05em/0.82 var(--display); color: var(--ink); margin: 0.05em 0.025em 0 0; }
+.hero-foot .rule { flex: 1; height: 1px; background: var(--rule); margin-bottom: 24px; transform-origin: center; }
+
+/* ── Sections ── */
+main section { padding: clamp(72px, 12vw, 160px) clamp(20px, 4vw, 56px); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+h2 { font: 800 clamp(40px, 6vw, 84px)/0.95 var(--display); letter-spacing: -0.045em; margin: 0 0 20px; }
+.intro { max-width: 34rem; color: var(--muted); margin: 0; }
+
+.steps { list-style: none; margin: clamp(48px, 7vw, 96px) 0 0; padding: 0; display: grid; gap: clamp(48px, 6vw, 80px); counter-reset: step; }
+.step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: start; counter-increment: step; }
+.step h3 { font: 800 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -0.03em; margin: 0 0 12px; }
+.step h3::before { content: counter(step); display: block; font: 500 15px/1 var(--body); color: var(--muted); margin-bottom: 14px; }
+.step p { margin: 0; max-width: 28rem; color: var(--muted); }
+.step + .step { border-top: 1px solid #d9d7d0; padding-top: clamp(48px, 6vw, 80px); }
+
+.chat { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.4; }
+.msg { max-width: 88%; padding: 10px 14px; border-radius: 18px; background: var(--bubble); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.msg.me { align-self: flex-end; background: var(--mine); border-bottom-right-radius: 6px; }
+.msg.bot { align-self: flex-start; border-bottom-left-radius: 6px; }
+.msg b { font-weight: 600; }
+.rows { margin: 6px 0 0; padding: 0; list-style: none; }
+.rows li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #ecebe6; }
+.rows li span:last-child { color: var(--muted); text-align: right; }
+.tap { align-self: flex-start; padding: 9px 16px; border-radius: 999px; border: 1px solid #cfcdc6; background: transparent; font-weight: 500; }
+.note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+.promise { background: var(--ink); color: var(--paper); }
+.promise h2 { max-width: 14ch; }
+.promise ul { list-style: none; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.promise li { border-top: 1px solid rgba(243,242,238,.25); padding-top: 20px; }
+.promise strong { display: block; font: 800 22px/1.15 var(--display); letter-spacing: -0.02em; margin-bottom: 10px; }
+.promise li span { color: rgba(243,242,238,.72); }
+
+.closing { text-align: left; }
+.closing .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.closing h2 { margin: 0; max-width: 11ch; }
+footer { padding: 28px clamp(20px, 4vw, 56px) 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); border-top: 1px solid #d9d7d0; }
+
+/* ── Phone ── */
+@media (max-width: 720px) {
+  :root { --fs: min(30vw, 15vh); }
+  .nav ul { gap: 18px; }
+  .nav .hide-sm { display: none; }
+  .word { flex-direction: column; gap: .05em; top: 44%; }
+  .pill { width: calc(100vw - 40px); height: calc((100vw - 40px) / 1.9); }
+  .hero-foot { flex-direction: column; align-items: stretch; gap: 18px; }
+  .hero-foot .rule { display: none; }
+  .hero-foot .btn { justify-content: center; }
+  .lede { font-size: 15px; }
+  .step { grid-template-columns: minmax(0, 1fr); }
+  .promise ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) and (max-height: 700px) {
+  .lede { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#how">Skip to how it works</a>
+
+<header class="hero" aria-label="Namora">
+  <div class="paper" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <g fill="none" stroke="#fff" stroke-linecap="round">
+        <path d="M-60 760 C 300 700, 520 820, 820 560 S 1300 300, 1520 260" stroke-width="2.6" opacity=".8"/>
+        <path d="M-60 820 C 340 760, 560 860, 880 620 S 1320 380, 1520 330" stroke-width="1.4" opacity=".7"/>
+        <path d="M-60 690 C 260 640, 480 760, 760 500 S 1260 240, 1520 190" stroke-width="3.6" opacity=".6"/>
+        <path d="M-60 880 C 380 820, 620 900, 940 690 S 1360 450, 1520 410" stroke-width="2" opacity=".75"/>
+        <path d="M-60 620 C 220 580, 440 700, 700 440 S 1220 170, 1520 120" stroke-width="1.2" opacity=".65"/>
+        <path d="M-60 540 C 200 520, 420 640, 660 380 S 1180 110, 1520 60" stroke-width="2.2" opacity=".55"/>
+        <path d="M-60 930 C 420 880, 680 940, 1000 760 S 1400 520, 1520 490" stroke-width="3" opacity=".7"/>
+      </g>
+    </svg>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <span class="mark">Namora</span>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li class="hide-sm"><a href="#promise">Paying</a></li>
+      <li><a href="{{WHATSAPP_URL}}">Chat now</a></li>
+    </ul>
+  </nav>
+
+  <h1 class="word" aria-label="Namora: book flights in WhatsApp">
+    <span class="half" aria-hidden="true">NAM</span>
+    <span class="pill" aria-hidden="true">
+      <video muted playsinline loop preload="auto" disablepictureinpicture poster="/media/sky.jpg" src="/media/sky.mp4"></video>
+      <span class="line"></span>
+    </span>
+    <span class="half" aria-hidden="true">ORA</span>
+  </h1>
+
+  <div class="hero-foot">
+    <p class="lede">Book flights without leaving WhatsApp. Type where you're going, pick a fare, pay by link, and your booking reference arrives in the same chat.</p>
+    <span class="rule" aria-hidden="true"></span>
+    <a class="btn" href="{{WHATSAPP_URL}}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" stroke-linejoin="round"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Your whole trip,<br>one chat.</h2>
+      <p class="intro">No app to install and no forms to fill. Namora asks one thing at a time and remembers where you left off.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <div>
+            <h3>Say where and when</h3>
+            <p>Write it the way you'd tell a friend. City names and airport codes both work, and one-way or return is fine.</p>
+          </div>
+          <div class="chat" aria-label="Example messages">
+            <div class="msg me">Lahore to Dubai 25 Dec for 2</div>
+            <div class="msg bot"><b>Lahore (LHE) → Dubai (DXB)</b><br>Fri, 25 Dec · 2 adults<br>I found 10 options, cheapest first.
+              <ul class="rows">
+                <li><span>1. USD 412</span><span>08:15 → 10:40 · nonstop</span></li>
+                <li><span>2. USD 455</span><span>13:25 → 15:30 · nonstop</span></li>
+                <li><span>3. USD 498</span><span>02:10 → 09:35 · 1 stop</span></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div>
+            <h3>Pick a flight</h3>
+            <p>Each fare shows the times, stops, baggage, and whether you can change or refund it, before you commit to anything.</p>
+          </div>
+          <div class="chat" aria-label="Example messages">
+            <div class="msg bot"><b>USD 412</b> total for 2 adults<br>LHE 08:15 → DXB 10:40 (3h 25m, nonstop)<br>1 checked bag included<br>Changes allowed (fees may apply)</div>
+            <span class="tap">Book this flight</span>
+          </div>
+        </li>
+
+        <li class="step">
+          <div>
+            <h3>Add the travellers</h3>
+            <p>Name, date of birth, and passport details when the airline needs them. Every detail is read back to you before you pay.</p>
+          </div>
+          <div class="chat" aria-label="Example messages">
+            <div class="msg bot">Full name, as written on the passport?</div>
+            <div class="msg me">Ayesha Khan</div>
+            <div class="msg bot">Ayesha's date of birth? (DD/MM/YYYY)</div>
+            <div class="msg me">14/08/1990</div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div>
+            <h3>Pay, and you're booked</h3>
+            <p>Tap the payment link. The page opens inside WhatsApp, and your airline booking reference (PNR) arrives in the chat as soon as the ticket is issued.</p>
+          </div>
+          <div class="chat" aria-label="Example messages">
+            <span class="tap">Pay now</span>
+            <div class="msg bot"><b>Your flight is booked.</b><br>Airline booking reference (PNR): <b>TTT6GI</b><br>Use it to check in on the airline's website or at the airport.</div>
+          </div>
+        </li>
+      </ol>
+      <p class="note">Example conversation. Fares and times are illustrations; real prices come from the airline when you search.</p>
+    </div>
+  </section>
+
+  <section id="promise" class="promise" aria-labelledby="promise-title">
+    <div class="wrap">
+      <h2 id="promise-title">You only pay for a ticket you get.</h2>
+      <ul>
+        <li><strong>Price checked before you pay</strong><span>Namora confirms the fare with the airline right before payment. If it changed, you're asked again.</span></li>
+        <li><strong>Refunded if it fails</strong><span>If the airline can't issue your ticket after you pay, the full amount is refunded automatically, and you're told why.</span></li>
+        <li><strong>Your bookings, on request</strong><span>Type <em>my bookings</em> at any time to see your trips and their booking references.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="wrap">
+      <h2 id="closing-title">Where are you flying next?</h2>
+      <a class="btn" href="{{WHATSAPP_URL}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" stroke-linejoin="round"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Namora</span>
+  <span>{{SUPPORT_LINE}}</span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pill = document.querySelector('.pill');
+  const video = pill.querySelector('video');
+  const line = pill.querySelector('.line');
+  const word = document.querySelector('.word');
+  const paper = document.querySelector('.paper');
+  const nav = document.querySelector('.nav');
+  const foot = document.querySelector('.hero-foot');
+  const rule = document.querySelector('.hero-foot .rule');
+  const phone = () => matchMedia('(max-width: 720px)').matches;
+
+  const finish = () => { paper.style.opacity = 1; line.style.opacity = 0; };
+  if (reduce) { finish(); video.removeAttribute('autoplay'); return; }
+  video.play().catch(() => {});
+
+  const D = 2100;
+  const run = () => {
+    const fs = parseFloat(getComputedStyle(word).fontSize);
+    const opts = (o = {}) => ({ duration: D, fill: 'both', ...o });
+    if (phone()) {
+      const w = pill.getBoundingClientRect().width, h = w / 1.9;
+      pill.animate([
+        { height: '1.5px', clipPath: 'inset(0 50%)', offset: 0 },
+        { height: '1.5px', clipPath: 'inset(0 0%)', offset: .14 },
+        { height: `${h * .1}px`, offset: .3, easing: 'cubic-bezier(.45,0,.3,1)' },
+        { height: `${h * .55}px`, offset: .58, easing: 'cubic-bezier(.4,0,.2,1)' },
+        { height: `${h}px`, clipPath: 'inset(0 0%)', offset: 1 },
+      ], opts({ easing: 'cubic-bezier(.5,0,.3,1)' }));
+      word.animate([{ gap: `${.01 * fs}px`, offset: 0 }, { gap: `${.01 * fs}px`, offset: .14 }, { gap: `${.05 * fs}px`, offset: 1 }], opts());
+    } else {
+      const W = 3.1 * fs;
+      pill.animate([
+        { width: `${.012 * fs}px`, clipPath: 'inset(50% 0)', offset: 0 },
+        { width: `${.012 * fs}px`, clipPath: 'inset(0% 0)', offset: .14, easing: 'cubic-bezier(.5,0,.3,1)' },
+        { width: `${.16 * fs}px`, offset: .3, easing: 'cubic-bezier(.45,0,.3,1)' },
+        { width: `${1.55 * fs}px`, offset: .58, easing: 'cubic-bezier(.4,0,.2,1)' },
+        { width: `${W}px`, clipPath: 'inset(0% 0)', offset: 1 },
+      ], opts());
+      word.animate([{ gap: `${.02 * fs}px`, offset: 0 }, { gap: `${.02 * fs}px`, offset: .14 }, { gap: `${.03 * fs}px`, offset: 1 }], opts());
+      rule.animate([{ transform: 'scaleX(0)', offset: 0 }, { transform: 'scaleX(0)', offset: .4 }, { transform: 'scaleX(1)', offset: .95 }, { transform: 'scaleX(1)', offset: 1 }], opts({ easing: 'cubic-bezier(.2,.8,.2,1)' }));
+    }
+    line.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .14 }, { opacity: 0, offset: .3 }, { opacity: 0, offset: 1 }], opts());
+    paper.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .45 }, { opacity: 1, offset: .78 }, { opacity: 1, offset: 1 }], opts());
+    nav.animate([{ transform: 'translateY(-140%)', offset: 0 }, { transform: 'translateY(-140%)', offset: .5 }, { transform: 'none', offset: .86, easing: 'cubic-bezier(.2,.8,.2,1)' }, { transform: 'none', offset: 1 }], opts());
+    foot.animate([{ transform: 'translateY(160%)', offset: 0 }, { transform: 'translateY(160%)', offset: .52 }, { transform: 'none', offset: .9, easing: 'cubic-bezier(.2,.8,.2,1)' }, { transform: 'none', offset: 1 }], opts());
+  };
+
+  const fontReady = document.fonts
+    ? Promise.race([document.fonts.load('800 1em "Bricolage Grotesque"'), new Promise((r) => setTimeout(r, 1500))])
+    : Promise.resolve();
+  fontReady.then(() => requestAnimationFrame(run));
+  let t;
+  addEventListener('resize', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      document.getAnimations().forEach((a) => a.finish());
+      [pill, word].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+      finish();
+    }, 120);
+  });
+})();
+</script>
+</body>
+</html>
